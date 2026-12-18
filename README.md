@@ -15,7 +15,7 @@ This project gets both right, shows the arithmetic behind the strength estimate,
 
 ## Quick start
 
-**Browser:** serve the repository over HTTP, then open `http://localhost:8000/` (for example, run `python3 -m http.server 8000` from the repo root, or use any static server). There is no build step. The browser demo generates character passwords; passphrase mode is CLI-only.
+**Browser:** [Try the live demo](https://wasay-bit.github.io/password-generator/). To run it locally, serve the repository over HTTP, then open `http://localhost:8000/` (for example, run `python3 -m http.server 8000` from the repo root, or use any static server). There is no build step. The browser demo generates character passwords; passphrase mode is CLI-only.
 
 **GitHub Pages:** in **Settings → Pages**, select **Deploy from a branch**, then **main** and **/ (root)**. GitHub shows the public URL once deployment succeeds.
 
