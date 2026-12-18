@@ -18,11 +18,11 @@ const AVG_STEP = AVG_WORD + DEFAULT_SEPARATOR.length;
 const typedLength = (words) => Math.round(words * AVG_STEP - DEFAULT_SEPARATOR.length);
 
 export function rows() {
-  const poolSize = pool().chars.length;
+  const { groups } = pool();
   const out = [];
 
   for (const length of [12, 16, 20, 24]) {
-    const bits = entropyBits(length, poolSize);
+    const bits = entropyBits(length, groups);
     out.push({
       name: `${length} random characters`,
       bits,
@@ -57,7 +57,7 @@ export function rows() {
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
-  console.log("| Option | Bits | Characters typed | Bits per character |");
+  console.log("| Option | Bits (rounded down) | Characters typed | Bits per character |");
   console.log("|---|---|---|---|");
   for (const row of rows()) {
     console.log(`| ${row.name} | ${row.bits} | ${row.typed} | ${row.bitsPerCharacter} |`);

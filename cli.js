@@ -93,7 +93,7 @@ try {
     } else {
       const r = generate(opts);
       if (r.error) throw new Error(r.error);
-      console.log(`${r.password}   (~${r.entropy} bits, ${strengthLabel(r.entropy)})`);
+      console.log(`${r.password}   (${r.entropy} bits of min-entropy, ${strengthLabel(r.entropy)})`);
     }
   }
 } catch (err) {

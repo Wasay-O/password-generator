@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { table, LENGTHS } from "../scripts/entropy-table.js";
-import { entropyBits } from "../lib/generator.js";
+import { readFile } from "node:fs/promises";
 
 const rows = table();
 const row = (name) => rows.find((r) => r.name === name);
@@ -19,19 +19,12 @@ test("every row has one value per length", () => {
   for (const r of rows) assert.equal(r.bits.length, LENGTHS.length);
 });
 
-test("the bits are length times log2 of the pool, rounded down", () => {
+test("the README includes the values from the current generator", async () => {
+  const readme = await readFile(new URL("../README.md", import.meta.url), "utf8");
+  const lines = readme.split(/\r?\n/);
   for (const r of rows) {
-    r.bits.forEach((bits, i) => {
-      assert.equal(bits, entropyBits(LENGTHS[i], r.poolSize), `${r.name} at length ${LENGTHS[i]}`);
-    });
+    assert.ok(lines.includes(`| ${r.name} | ${r.poolSize} | ${r.bits.join(" | ")} |`), r.name);
   }
-});
-
-test("the table values the README quotes are correct", () => {
-  // These are the numbers in README.md. If a character set changes, this fails.
-  assert.deepEqual(row("All four (default)").bits, [76, 101, 126, 152, 202]);
-  assert.deepEqual(row("Lowercase only").bits, [55, 73, 91, 110, 146]);
-  assert.deepEqual(row("Lowercase + digits").bits, [60, 80, 100, 120, 160]);
 });
 
 test("a bigger pool and a longer password both add bits", () => {

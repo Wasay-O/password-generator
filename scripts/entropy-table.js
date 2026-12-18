@@ -20,11 +20,11 @@ export const CONFIGS = [
 // One row per configuration: its pool size, then the bits for each length.
 export function table() {
   return CONFIGS.map(({ name, options }) => {
-    const size = pool(options).chars.length;
+    const { chars, groups } = pool(options);
     return {
       name,
-      poolSize: size,
-      bits: LENGTHS.map((length) => entropyBits(length, size)),
+      poolSize: chars.length,
+      bits: LENGTHS.map((length) => entropyBits(length, groups)),
     };
   });
 }

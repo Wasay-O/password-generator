@@ -138,12 +138,22 @@ test("settings that can't work give a clear error", () => {
   assert.match(generate({ length: 2.5 }).error, /too short/);
 });
 
-test("entropy is length times log2 of the pool size, rounded down", () => {
+test("single-group min-entropy is length times log2 of pool size, rounded down", () => {
   // Lowercase only, look-alikes kept: 26 characters, 10 long.
   const r = generate({ length: 10, upper: false, digits: false, symbols: false, avoidAmbiguous: false });
   assert.equal(r.entropy, Math.floor(10 * Math.log2(26)));
   assert.equal(r.entropy, 47);
-  assert.equal(entropyBits(20, 64), 120);
+  assert.equal(entropyBits(20, ["x".repeat(64)]), 120);
+});
+
+test("calculates min-entropy for forced groups, not the full-pool ceiling", () => {
+  // At length 4, the most likely strings have two of each group. There
+  // are 2 × 2 positions for the two forced draws, each weighted by
+  // 1 / (4 × 3 × 1 × 2 × 3²), for a maximum probability of 1/54.
+  assert.equal(entropyBits(4, ["a", "BC"]), 5);
+  assert.equal(Math.floor(4 * Math.log2(3)), 6);
+  // An uneven length has its maximum at counts 2 and 3: max p = 1/180.
+  assert.equal(entropyBits(5, ["a", "BC"]), 7);
 });
 
 test("strength labels change at the documented thresholds", () => {

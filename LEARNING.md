@@ -1,6 +1,6 @@
 # How the password generator works
 
-This is a walkthrough of the code, written to help you read it and rebuild it yourself. Start with `client.js`, since it does all the work.
+This is a walkthrough of the code, written to help you read it and rebuild it yourself. Start with `client.js` for the interface and `lib/generator-core.js` for the shared logic.
 
 ## The big picture
 
@@ -9,7 +9,7 @@ This is a walkthrough of the code, written to help you read it and rebuild it yo
 3. `render()` calls `generate()`, which picks random characters and returns a password.
 4. The password, a strength meter, and any error message are shown on the page.
 
-Nothing leaves the browser. There's no network call and no storage.
+The page does not transmit or store passwords. Copy writes to the system clipboard.
 
 ## Step by step
 
@@ -38,7 +38,7 @@ It also avoids modulo bias. Taking a random 32-bit number and doing `% max` make
 3. Fills the rest of the length from the full pool.
 4. Shuffles, joins the characters into a string, and estimates entropy.
 
-**Entropy** is length multiplied by log2 of the pool size. Each bit doubles the number of guesses an attacker needs. The number is an estimate, not a guarantee.
+**Min-entropy** is minus log₂ of the most likely individual output’s probability. The forced draws make the distribution uneven: outputs with a more balanced mix have more ways to arise. The formula in `entropyBits()` accounts for those extra ways and rounds down to whole bits.
 
 ### 6. Styling
 The `style` element holds the CSS. The `@media` line at the end changes the layout on narrow screens.
@@ -58,5 +58,5 @@ Event listeners connect the page to the logic: the slider, the checkboxes, the b
 
 ## Things to know
 
-- The entropy number only counts character choices. It doesn't account for dictionary words or patterns.
+- Min-entropy describes the generator’s random output, not reused, leaked or human-chosen passwords.
 - Browser clipboard access can be blocked, which is why the copy button has a fallback.
